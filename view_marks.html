@@ -1,0 +1,41 @@
+{% extends "index.html" %}
+{% block content %}
+<h1 class="h4">Result Summary</h1>
+<div class="table-responsive">
+    <table class="table table-bordered bg-white">
+        <thead class="table-primary">
+            <tr><th>Roll No</th><th>Name</th><th>Sem</th><th>Subjects</th>
+                <th>Total</th><th>Average</th><th>Grade</th></tr>
+        </thead>
+        <tbody>
+            {% for s in summaries %}
+            <tr>
+                <td>{{ s.roll_no }}</td><td>{{ s.name }}</td><td>{{ s.semester }}</td>
+                <td>{{ s.subjects }}</td><td>{{ s.total }} / {{ s.subjects * 100 }}</td>
+                <td>{{ "%.2f"|format(s.average) }}</td>
+                <td><span class="badge bg-{{ 'danger' if s.grade == 'F' else 'success' }}">{{ s.grade }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center">No marks added yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5 mt-4">Subject-wise Marks</h2>
+<div class="table-responsive">
+    <table class="table table-striped bg-white">
+        <thead>
+            <tr><th>Roll No</th><th>Name</th><th>Sem</th><th>Subject</th><th>Marks</th></tr>
+        </thead>
+        <tbody>
+            {% for r in rows %}
+            <tr>
+                <td>{{ r.roll_no }}</td><td>{{ r.name }}</td><td>{{ r.semester }}</td>
+                <td>{{ r.subject }}</td><td>{{ r.marks }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

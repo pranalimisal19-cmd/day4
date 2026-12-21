@@ -1,0 +1,72 @@
+{% extends "index.html" %}
+{% block content %}
+<h1 class="h4 mb-3">Analytics Dashboard</h1>
+{% if not subject_labels %}
+    <div class="alert alert-info">Charts will appear once marks are added.</div>
+{% else %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card"><div class="card-body">
+            <h2 class="h6">Class Average by Subject</h2>
+            <canvas id="subjectChart"></canvas>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h2 class="h6">Grade Distribution (semester results)</h2>
+            <canvas id="gradeChart"></canvas>
+        </div></div>
+    </div>
+    {% if my_labels %}
+    <div class="col-12">
+        <div class="card"><div class="card-body">
+            <h2 class="h6">My Marks vs Class Average</h2>
+            <canvas id="myChart"></canvas>
+        </div></div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if subject_labels %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const marksScale = { scales: { y: { beginAtZero: true, max: 100 } } };
+
+    new Chart(document.getElementById("subjectChart"), {
+        type: "bar",
+        data: {
+            labels: {{ subject_labels|tojson }},
+            datasets: [{ label: "Average", data: {{ subject_averages|tojson }} }]
+        },
+        options: marksScale
+    });
+
+    const grades = {{ grades|tojson }};
+    const order = ["O", "A+", "A", "B+", "B", "C", "F"];
+    new Chart(document.getElementById("gradeChart"), {
+        type: "doughnut",
+        data: {
+            labels: order,
+            datasets: [{ data: order.map(g => grades[g]) }]
+        }
+    });
+
+    {% if my_labels %}
+    new Chart(document.getElementById("myChart"), {
+        type: "bar",
+        data: {
+            labels: {{ my_labels|tojson }},
+            datasets: [
+                { label: "My Marks", data: {{ my_marks|tojson }} },
+                { label: "Class Average", data: {{ my_class_averages|tojson }} }
+            ]
+        },
+        options: marksScale
+    });
+    {% endif %}
+</script>
+{% endif %}
+{% endblock %}

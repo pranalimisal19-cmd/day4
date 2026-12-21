@@ -1,0 +1,32 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card mx-auto shadow-sm" style="max-width: 500px">
+    <div class="card-body">
+        <h1 class="h4 mb-3">Add / Update Marks</h1>
+        {% if not students %}
+            <div class="alert alert-info mb-0">No students have registered yet.</div>
+        {% else %}
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label class="form-label">Student</label>
+            <select class="form-select mb-3" name="student_id" required>
+                {% for s in students %}
+                    <option value="{{ s.id }}">{{ s.roll_no }} - {{ s.name }}</option>
+                {% endfor %}
+            </select>
+            <label class="form-label">Semester</label>
+            <select class="form-select mb-3" name="semester" required>
+                {% for n in semesters %}
+                    <option value="{{ n }}">{{ n }}</option>
+                {% endfor %}
+            </select>
+            <label class="form-label">Subject</label>
+            <input class="form-control mb-3" name="subject" required>
+            <label class="form-label">Marks (out of 100)</label>
+            <input type="number" class="form-control mb-3" name="marks" min="0" max="100" required>
+            <button class="btn btn-primary w-100">Save Marks</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
